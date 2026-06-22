@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+  Yair Saperstein — personal site.
+  Antique gold on warm near-black. The gold is intentionally warm/aged
+  (#d4af6a), never neon, to read as elegant rather than luxury-template.
+  The music note from the logo recurs as a unifying ornament across every
+  facet (physician, founder, AI, music).
+*/
+:root {
+  --ground: #0b0b0d;
+  --ground-2: #141319;
+  --panel: #16151c;
+  --line: rgba(212, 175, 106, 0.18);
+  --line-soft: rgba(236, 231, 221, 0.08);
+  --text: #ece7dd;
+  --muted: #a59d8f;
+  --faint: #6f685c;
+  --accent: #d4af6a;
+  --accent-bright: #e7c873;
+  --accent-deep: #b8923f;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ground-2: var(--ground-2);
+  --color-panel: var(--panel);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-deep: var(--accent-deep);
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ground);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* A single warm glow anchored top-center ties the dark field together. */
+  background-image:
+    radial-gradient(80rem 50rem at 50% -20rem, rgba(212, 175, 106, 0.12), transparent 70%),
+    radial-gradient(60rem 40rem at 110% 110%, rgba(184, 146, 63, 0.06), transparent 70%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+/* Gold text fill matching the logo's metallic gradient. */
+.gold {
+  background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 45%, var(--accent-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Eyebrow / kicker label — wide tracking, used to tag each section. */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* The music-note ornament: a hairline rule interrupted by the ♪ glyph.
+   Recurs site-wide as the through-line between Yair's facets. */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  color: var(--accent);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: clamp(2rem, 12vw, 5rem);
+  background: linear-gradient(to var(--_dir, right), transparent, var(--accent));
+}
+.ornament::after {
+  --_dir: left;
+}
+
+/* Underline-on-hover for inline links. */
+.link-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* Entrance: gentle rise + fade, staggered by inline --d. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Visible keyboard focus throughout. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
